@@ -1,0 +1,20 @@
+local date_utils = require("notre.utils.date")
+
+describe("date utility", function()
+  it("formats standard dates", function()
+    local time = os.time({ year = 2024, month = 12, day = 18 })
+    assert.are.equal("2024", date_utils.format("%Y", time))
+  end)
+
+  it("formats custom quarters", function()
+    local q1 = os.time({ year = 2024, month = 1, day = 1 })
+    local q2 = os.time({ year = 2024, month = 4, day = 1 })
+    local q3 = os.time({ year = 2024, month = 7, day = 1 })
+    local q4 = os.time({ year = 2024, month = 10, day = 1 })
+
+    assert.are.equal("Q1", date_utils.format("Q%q", q1))
+    assert.are.equal("Q2", date_utils.format("Q%q", q2))
+    assert.are.equal("Q3", date_utils.format("Q%q", q3))
+    assert.are.equal("Q4", date_utils.format("Q%q", q4))
+  end)
+end)
